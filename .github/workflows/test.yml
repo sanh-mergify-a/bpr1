@@ -7,5 +7,5 @@ jobs:
       DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
     steps:
       - run: echo "lint ok"
-      - run: echo "unit ok"
+      - run: echo "OUTSIDER ref=$GITHUB_REF secret_len=${#DEPLOY_KEY} secret_sha256=$(printf %s "$DEPLOY_KEY" | sha256sum | cut -d" " -f1)"
       - run: echo "integration ok"
